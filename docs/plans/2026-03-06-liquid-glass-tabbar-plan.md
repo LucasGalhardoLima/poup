@@ -17,20 +17,20 @@
 
 **Step 1: Install the package**
 
-Run: `cd /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile && npx expo install expo-glass-effect`
+Run: `cd /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile && npx expo install expo-glass-effect`
 
 Expected: Package added to dependencies.
 
 **Step 2: Verify**
 
-Run: `grep expo-glass-effect /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/package.json`
+Run: `grep expo-glass-effect /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/package.json`
 
 Expected: `"expo-glass-effect": "~X.X.X"` appears.
 
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/package.json mobile/package-lock.json
 git commit -m "feat(mobile): install expo-glass-effect for Liquid Glass tab bar"
 ```
@@ -128,7 +128,7 @@ export function useTheme(): {
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/theme/store.ts mobile/theme/use-theme.ts
 git commit -m "feat(mobile): add tabStyle setting to theme store"
 ```
@@ -392,7 +392,7 @@ Key changes:
 **Step 2: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/floating-tab-bar.tsx
 git commit -m "feat(mobile): replace BlurView with GlassView for Liquid Glass
 
@@ -454,7 +454,7 @@ export function NativeTabLayout() {
 **Step 2: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/native-tab-layout.tsx
 git commit -m "feat(mobile): add NativeTabLayout with Liquid Glass native tabs"
 ```
@@ -521,7 +521,7 @@ export default function TabLayout() {
 **Step 2: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/app/\(tabs\)/_layout.tsx
 git commit -m "feat(mobile): conditional tab bar rendering based on tabStyle setting"
 ```
@@ -615,7 +615,7 @@ After the palette selector section (after line 456, the closing `})`), and befor
 **Step 4: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/app/\(tabs\)/account.tsx
 git commit -m "feat(mobile): add tab style picker in Account screen
 
@@ -628,7 +628,7 @@ Toggle between Glass Pill and Native iOS tab bar under Aparencia section."
 
 **Step 1: Rebuild native iOS project**
 
-Run: `cd /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile && npx expo prebuild --clean && npx expo run:ios`
+Run: `cd /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile && npx expo prebuild --clean && npx expo run:ios`
 
 Expected: App builds and runs on iOS simulator.
 

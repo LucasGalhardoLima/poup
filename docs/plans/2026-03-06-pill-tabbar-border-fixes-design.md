@@ -17,20 +17,20 @@
 
 **Step 1: Install the package**
 
-Run: `cd /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile && npx expo install expo-blur`
+Run: `cd /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile && npx expo install expo-blur`
 
 Expected: Package added to `package.json` dependencies.
 
 **Step 2: Verify installation**
 
-Run: `cd /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile && grep expo-blur package.json`
+Run: `cd /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile && grep expo-blur package.json`
 
 Expected: `"expo-blur": "~14.x.x"` (version depends on SDK 54 compatibility)
 
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/package.json mobile/package-lock.json
 git commit -m "feat(mobile): install expo-blur for frosted glass tab bar"
 ```
@@ -299,14 +299,14 @@ Key changes from current implementation:
 
 **Step 2: Verify the app compiles**
 
-Run: `cd /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile && npx expo start --clear`
+Run: `cd /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile && npx expo start --clear`
 
 Expected: App starts without errors. Tab bar renders as a floating frosted glass pill.
 
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/floating-tab-bar.tsx
 git commit -m "feat(mobile): frosted glass pill-shaped floating tab bar
 
@@ -346,14 +346,14 @@ const { tokens } = useTheme();
 
 **Step 2: Verify no dashed references remain**
 
-Run: `grep -n "dashed\|isDashed" /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/components/skeleton/list-skeleton.tsx`
+Run: `grep -n "dashed\|isDashed" /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/components/skeleton/list-skeleton.tsx`
 
 Expected: No output.
 
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/skeleton/list-skeleton.tsx
 git commit -m "fix(mobile): replace dashed border with solid in list skeleton"
 ```
@@ -378,14 +378,14 @@ dashedLine: {
 
 **Step 2: Verify no dashed references remain**
 
-Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/components/themed/coupon-line.tsx`
+Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/components/themed/coupon-line.tsx`
 
 Expected: No output.
 
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/themed/coupon-line.tsx
 git commit -m "fix(mobile): replace dashed border with solid in coupon line"
 ```
@@ -426,14 +426,14 @@ To:
 
 **Step 3: Verify no dashed references remain**
 
-Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/components/themed/section-divider.tsx`
+Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/components/themed/section-divider.tsx`
 
 Expected: No output.
 
 **Step 4: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/themed/section-divider.tsx
 git commit -m "fix(mobile): replace dashed border with solid in section divider"
 ```
@@ -475,14 +475,14 @@ To:
 
 **Step 3: Verify no dashed references remain**
 
-Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/components/encarte/receipt-separator.tsx`
+Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/components/encarte/receipt-separator.tsx`
 
 Expected: No output.
 
 **Step 4: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/encarte/receipt-separator.tsx
 git commit -m "fix(mobile): replace dashed border with solid in receipt separator"
 ```
@@ -511,14 +511,14 @@ In `mobile/components/economy-card.tsx`, update the divider View (lines 119-126)
 
 **Step 2: Verify no dashed references remain**
 
-Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/components/economy-card.tsx`
+Run: `grep -n "dashed" /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/components/economy-card.tsx`
 
 Expected: No output.
 
 **Step 3: Commit**
 
 ```bash
-cd /Users/lucasgalhardo/Documents/Projects/precos-mapa
+cd /Users/lucasgalhardo/Documents/Projects/Personal/poup
 git add mobile/components/economy-card.tsx
 git commit -m "fix(mobile): replace dashed border with solid in economy card"
 ```
@@ -529,13 +529,13 @@ git commit -m "fix(mobile): replace dashed border with solid in economy card"
 
 **Step 1: Verify no dashed borders remain in the codebase**
 
-Run: `grep -rn "borderStyle.*dashed\|borderStyle.*dotted" /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile/`
+Run: `grep -rn "borderStyle.*dashed\|borderStyle.*dotted" /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile/`
 
 Expected: No output.
 
 **Step 2: Start the app and verify**
 
-Run: `cd /Users/lucasgalhardo/Documents/Projects/precos-mapa/mobile && npx expo start --clear`
+Run: `cd /Users/lucasgalhardo/Documents/Projects/Personal/poup/mobile && npx expo start --clear`
 
 Expected:
 - No "Unsupported dashed / dotted border style" warnings
