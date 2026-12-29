@@ -10,6 +10,7 @@
     "scheme": "poup",
     "ios": {
       "supportsTablet": false,
+      "icon": "./assets/poup.icon",
       "bundleIdentifier": "com.poup.consumer",
       "googleServicesFile": "./GoogleService-Info.plist",
       "deploymentTarget": "16.4",

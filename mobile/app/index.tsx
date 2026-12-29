@@ -5,6 +5,7 @@ import Animated from 'react-native-reanimated';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Settings, ScanLine } from 'lucide-react-native';
 import { colors, fontFamily, typography, spacing, targets, radii } from '../constants/tokens';
+import { PoupMark } from '../components/poup-mark';
 import { SearchField } from '../components/search-field';
 import { ListRow } from '../components/list-row';
 import { PressableFeedback } from '../components/pressable-feedback';
@@ -232,7 +233,7 @@ export default function RaizScreen() {
 function Header({ router }: { router: ReturnType<typeof useRouter> }) {
   return (
     <View style={styles.header}>
-      <Text style={styles.wordmark}>poup</Text>
+      <PoupMark width={40} />
       <Pressable
         accessibilityLabel="Ajustes"
         accessibilityRole="button"
@@ -563,10 +564,6 @@ const styles = StyleSheet.create({
     height: targets.touch,
     paddingHorizontal: spacing.xl,
     paddingTop: spacing.sm,
-  },
-  wordmark: {
-    ...typography.wordmark,
-    color: colors.brandInk,
   },
   settingsTarget: {
     width: targets.touch,
