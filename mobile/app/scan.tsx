@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
   topBar: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
   },
   closeTarget: {
     height: targets.touch,
@@ -363,12 +363,12 @@ const styles = StyleSheet.create({
   },
   bottomLinks: {
     alignItems: 'center',
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
   },
   deniedScreen: {
     flex: 1,
     backgroundColor: colors.background,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
     justifyContent: 'center',
   },
   deniedHeadline: {
@@ -383,13 +383,13 @@ const styles = StyleSheet.create({
     marginTop: spacing.lg + 2,
   },
   cardWrap: {
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
   },
   card: {
     backgroundColor: '#fff',
     borderWidth,
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     padding: spacing.xl,
   },
   cardTitle: {

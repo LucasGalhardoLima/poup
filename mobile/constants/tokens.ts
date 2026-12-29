@@ -93,6 +93,7 @@ export const typography = {
 
 export const radii = {
   md: 16, // buttons, cards, inputs, the amber banner, the dashed empty-card
+  sheet: 28,
   lg: 20, // larger sheet/modal-level containers (not used before Etapa 3+)
 } as const;
 
@@ -109,4 +110,5 @@ export const spacing = {
   md: 12,
   lg: 14,
   xl: 16,
+  screen: 20, // margem lateral de toda tela
 } as const;

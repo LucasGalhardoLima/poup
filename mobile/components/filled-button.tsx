@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   button: {
     height: targets.button,
     backgroundColor: colors.brandInk,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
   },

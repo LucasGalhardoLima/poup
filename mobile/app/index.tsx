@@ -5,6 +5,7 @@ import Animated from 'react-native-reanimated';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Settings, ScanLine } from 'lucide-react-native';
 import { colors, fontFamily, typography, spacing, targets, radii } from '../constants/tokens';
+import { HeaderHairline, useScrolled } from '../components/header-hairline';
 import { PoupMark } from '../components/poup-mark';
 import { SearchField } from '../components/search-field';
 import { ListRow } from '../components/list-row';
@@ -144,6 +145,9 @@ export default function RaizScreen() {
   const visibleResults = expanded ? results : results.slice(0, cap);
   const hasMore = !expanded && results.length > cap;
 
+  const raizScroll = useScrolled();
+  const resultadoScroll = useScrolled();
+
   const titlePhrase = useMemo(() => computeTitlePhrase(trackedRows), [trackedRows]);
 
   // Android voltar com Resultado aberto limpa a busca (6g); sem Resultado o
@@ -179,10 +183,12 @@ export default function RaizScreen() {
           recuo é paddingBottom, que o Yoga não desconta de filhos absolutos
           (top/bottom 0 vão até a borda): as SwapLayer ficam numa View no fluxo,
           que encolhe, e preenchem essa View. */}
+      <HeaderHairline visible={showResultado ? resultadoScroll.scrolled : raizScroll.scrolled} />
       <KeyboardAvoidingArea style={styles.content}>
         <View style={styles.content}>
           <SwapLayer visible={!showResultado} enter="fade" exit={swap.raizExit}>
             <RaizBody
+              scrollProps={raizScroll.scrollProps}
               trackedRows={trackedRows}
               bodyState={bodyState}
               phase={raizLoad.phase}
@@ -204,6 +210,7 @@ export default function RaizScreen() {
           </SwapLayer>
           <SwapLayer visible={showResultado} enter={swap.resultadoEnter} enterDelay exit="fade">
             <ResultadoBody
+              scrollProps={resultadoScroll.scrollProps}
               query={query}
               results={visibleResults}
               totalCount={results.length}
@@ -273,6 +280,7 @@ function SearchHeader({
 }
 
 function RaizBody({
+  scrollProps,
   trackedRows,
   bodyState,
   phase,
@@ -285,6 +293,7 @@ function RaizBody({
   onProductPress,
   onVerTodos,
 }: {
+  scrollProps: ReturnType<typeof useScrolled>['scrollProps'];
   trackedRows: ReturnType<typeof useTrackedSummary>['rows'];
   bodyState: RaizBodyState;
   phase: LoadPhase;
@@ -343,7 +352,12 @@ function RaizBody({
 
   return (
     <FadeInContent animate={fadeIn} style={styles.content}>
-      <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        style={styles.body}
+        contentContainerStyle={styles.bodyContent}
+        keyboardShouldPersistTaps="handled"
+        {...scrollProps}
+      >
         <View style={styles.titleBlock}>
           {titlePhrase ? (
             <Text style={typography.phrase}>
@@ -391,7 +405,7 @@ function RaizBody({
 function RaizSkeleton({ names, onVerTodos }: { names: string[]; onVerTodos: () => void }) {
   return (
     <View style={[styles.body, styles.bodyContent]}>
-      <View style={styles.skeletonPhrase}>
+      <View style={styles.skeletonPhrase} accessible accessibilityLabel="Carregando">
         <SkeletonBar width="92%" height={18} />
         <SkeletonBar width="64%" height={18} />
         <View style={styles.skeletonPhraseGap} />
@@ -441,6 +455,7 @@ function StateBody({
 }
 
 function ResultadoBody({
+  scrollProps,
   query,
   results,
   totalCount,
@@ -457,6 +472,7 @@ function ResultadoBody({
   onOffline,
   onRetry,
 }: {
+  scrollProps: ReturnType<typeof useScrolled>['scrollProps'];
   query: string;
   results: ReturnType<typeof useSearch>['results'];
   totalCount: number;
@@ -490,7 +506,7 @@ function ResultadoBody({
   if (isSearching && phase === 'skeleton') {
     return (
       <View style={[styles.body, styles.bodyContent]}>
-        <SkeletonRows thumbnail />
+        <SkeletonRows />
       </View>
     );
   }
@@ -517,6 +533,7 @@ function ResultadoBody({
         contentContainerStyle={styles.bodyContent}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={keyboardDismissMode(Platform.OS)}
+        {...scrollProps}
       >
         <View style={styles.listHeader}>
           <Text style={styles.blockLabel}>{totalCount} PRODUTOS</Text>
@@ -562,7 +579,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     height: targets.touch,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
     paddingTop: spacing.sm,
   },
   settingsTarget: {
@@ -575,7 +592,7 @@ const styles = StyleSheet.create({
   searchRow: {
     flexDirection: 'row',
     gap: spacing.sm + 2,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
     paddingBottom: spacing.lg,
   },
   searchFieldFlex: {
@@ -585,7 +602,7 @@ const styles = StyleSheet.create({
   scanButton: {
     height: targets.button,
     backgroundColor: colors.brandInk,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
@@ -598,7 +615,7 @@ const styles = StyleSheet.create({
   },
   body: {
     flex: 1,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
   },
   content: {
     flex: 1,

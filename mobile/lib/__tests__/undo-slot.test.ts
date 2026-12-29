@@ -1,5 +1,5 @@
 // Mesmo motivo de __tests__/constants/motion.test.ts: o mock global do reanimated quebra aqui.
-jest.mock('react-native-reanimated', () => ({ Easing: { bezier: () => () => 0 } }));
+jest.mock('react-native-reanimated', () => ({ Easing: { inOut: (x: unknown) => x, ease: null, bezier: () => () => 0 } }));
 
 import { createUndoSlot } from '../undo-slot';
 

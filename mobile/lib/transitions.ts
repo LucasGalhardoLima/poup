@@ -30,6 +30,30 @@ export function shouldDismissSheet({
   return translationY > height * SHEET_DISMISS_FRACTION || velocityY > SHEET_DISMISS_VELOCITY;
 }
 
+// Parada alta (8d): até 92% da tela.
+export const SHEET_TALL_FRACTION = 0.92;
+// Quanto da velocidade conta para escolher a parada mais próxima.
+const SHEET_PROJECTION_S = 0.1;
+
+// `position`: 0 = altura do conteúdo, positivo = puxada para baixo, negativo =
+// esticada para cima (até -maxExtra, a parada alta).
+export function sheetSnap({
+  position,
+  velocityY,
+  height,
+  maxExtra,
+}: {
+  position: number;
+  velocityY: number;
+  height: number;
+  maxExtra: number;
+}): 'close' | 'tall' | 'content' {
+  'worklet';
+  if (shouldDismissSheet({ translationY: position, velocityY, height })) return 'close';
+  if (maxExtra > 0 && position + velocityY * SHEET_PROJECTION_S < -maxExtra / 2) return 'tall';
+  return 'content';
+}
+
 // Pilha (6a–6f). Sem "Reduzir movimento" a animação é a nativa da plataforma;
 // com ele, todas as transições de pilha e modal viram aparecer suave.
 // `animationDuration` só vale no iOS; no Android o fade é o do react-native-screens.

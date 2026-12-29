@@ -1,6 +1,6 @@
 // O mock global do reanimated carrega react-native-worklets nativo e quebra aqui;
 // estes testes só olham valores, então basta um Easing.bezier de mentira.
-jest.mock('react-native-reanimated', () => ({ Easing: { bezier: () => () => 0 } }));
+jest.mock('react-native-reanimated', () => ({ Easing: { inOut: (x: unknown) => x, ease: null, bezier: () => () => 0 } }));
 
 import { colors, dark, brandCoin } from '../../constants/tokens';
 import { motion, spring, wait, pressed } from '../../constants/motion';

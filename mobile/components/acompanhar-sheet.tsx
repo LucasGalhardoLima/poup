@@ -5,9 +5,8 @@ import { useReanimatedKeyboardAnimation } from 'react-native-keyboard-controller
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors, fontFamily, typography, radii, spacing, targets, borderWidth, tabularNums } from '../constants/tokens';
 import { BlockLabel } from './block-label';
-import { Sheet, SheetDragZone } from './sheet';
+import { Sheet, SheetHeader } from './sheet';
 import { FilledButton } from './filled-button';
-import { PressableFeedback } from './pressable-feedback';
 import { TextLink } from './text-link';
 import { formatBRL } from '../hooks/use-search';
 
@@ -71,7 +70,6 @@ export function AcompanharSheet({
 
   const parsedPrice = parseFloat(priceText.replace(',', '.'));
   const hasValidPrice = !Number.isNaN(parsedPrice) && parsedPrice > 0;
-  const title = `Acompanhar ${productName}${productSize ? ` · ${productSize}` : ''}`;
   const provenance = todayPrice != null && todayStoreName ? `hoje: ${formatBRL(todayPrice)} no ${todayStoreName}` : 'sem preço hoje';
 
   return (
@@ -88,17 +86,7 @@ export function AcompanharSheet({
           O ScrollView encolhe o corpo em telas pequenas e o toque fora do campo
           (fundo da folha) recolhe o teclado. Alça + cabeçalho ficam fora dele:
           são a zona de arrasto, e arrastar recolhe o teclado junto (7f). */}
-      <SheetDragZone>
-        <View style={styles.dragZone}>
-          <View style={styles.handle} />
-          <View style={styles.header}>
-            <Text style={styles.title}>{title}</Text>
-            <PressableFeedback feedback="link" onPress={onClose} accessibilityRole="button" accessibilityLabel="Fechar" hitSlop={8} style={styles.closeTarget}>
-              <Text style={styles.closeLabel}>fechar</Text>
-            </PressableFeedback>
-          </View>
-        </View>
-      </SheetDragZone>
+      <SheetHeader title="Acompanhar" subtitle={productSize ? `${productName} · ${productSize}` : productName} onClose={onClose} />
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} bounces={false}>
         <Pressable accessible={false} onPress={Keyboard.dismiss} style={styles.body}>
           <View style={styles.field}>
@@ -145,52 +133,12 @@ export function AcompanharSheet({
 
 const styles = StyleSheet.create({
   sheet: {
-    backgroundColor: colors.background,
-    borderTopLeftRadius: radii.lg,
-    borderTopRightRadius: radii.lg,
-    paddingHorizontal: 20,
-    paddingTop: spacing.sm,
     paddingBottom: spacing.xl,
     flexShrink: 1,
   },
   body: {
+    paddingTop: spacing.xl,
     gap: spacing.xl,
-  },
-  handle: {
-    alignSelf: 'center',
-    width: 36,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: colors.border,
-    marginBottom: spacing.sm,
-  },
-  // Entre o cabeçalho e o campo vale o mesmo gap entre blocos do corpo.
-  dragZone: {
-    marginBottom: spacing.xl,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: spacing.md,
-  },
-  title: {
-    ...typography.phrase,
-    color: colors.ink,
-    flex: 1,
-  },
-  closeTarget: {
-    height: targets.touch,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.sm,
-    marginRight: -spacing.sm,
-    marginTop: -spacing.xs,
-    flexShrink: 0,
-  },
-  closeLabel: {
-    fontFamily: fontFamily.semibold,
-    fontSize: 16,
-    color: colors.brandInk,
   },
   field: {
     gap: spacing.sm,
@@ -200,7 +148,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderWidth,
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
