@@ -1,6 +1,6 @@
 // O mock global do reanimated carrega react-native-worklets nativo e quebra aqui;
 // constants/motion só precisa de um Easing.bezier de mentira.
-jest.mock('react-native-reanimated', () => ({ Easing: { bezier: () => () => 0 } }));
+jest.mock('react-native-reanimated', () => ({ Easing: { inOut: (x: unknown) => x, ease: null, bezier: () => () => 0 } }));
 
 import { derivePhase, initLoadState, loadReducer, startLoadClock, type LoadEvent, type LoadState } from '../../lib/load-phase';
 

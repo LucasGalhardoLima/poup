@@ -8,6 +8,11 @@ export function triggerHaptic(
   });
 }
 
+// Prancha 7h: chip liga/desliga e folha que encaixa numa parada.
+export function triggerSelection() {
+  Haptics.selectionAsync().catch(() => {});
+}
+
 export function triggerNotification(
   type: Haptics.NotificationFeedbackType = Haptics.NotificationFeedbackType.Success,
 ) {

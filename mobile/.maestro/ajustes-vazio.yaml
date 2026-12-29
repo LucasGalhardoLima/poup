@@ -30,12 +30,12 @@ appId: com.poup.consumer
 # Folha "trocar" (os 4 mercados) abre e fecha sem mudar nada.
 - tapOn: "trocar.*"
 - extendedWaitUntil:
-    visible: "Trocar mercado"
+    visible: "Onde você está"
     timeout: 20000
 - assertVisible: "Savegnago.*"
 - assertVisible: "Jaú Serve.*"
 - assertVisible: "Tenda.*"
 - assertVisible: "Amarelinha.*"
 - takeScreenshot: ajustes-trocar-folha
-- tapOn: "voltar"
+- tapOn: "fechar"
 - assertVisible: "LOCALIZAÇÃO"

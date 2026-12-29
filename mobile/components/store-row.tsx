@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     minHeight: 64,
     backgroundColor: '#fff',
     borderWidth,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
   },
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     bottom: -borderWidth,
     borderWidth,
     borderColor: colors.ink,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
   },
   textColumn: {
     flex: 1,

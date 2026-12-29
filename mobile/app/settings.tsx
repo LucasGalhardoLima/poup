@@ -6,6 +6,7 @@ import { ChevronRight } from 'lucide-react-native';
 import Animated, { ReduceMotion, runOnJS, useAnimatedStyle, useSharedValue, withTiming, type EntryExitAnimationFunction } from 'react-native-reanimated';
 import { colors, fontFamily, typography, spacing, radii, targets, borderWidth } from '../constants/tokens';
 import { ease, motion } from '../constants/motion';
+import { HeaderHairline, useScrolled } from '../components/header-hairline';
 import { BackLink } from '../components/back-link';
 import { BlockLabel } from '../components/block-label';
 import { ListRow } from '../components/list-row';
@@ -17,6 +18,7 @@ import { FadeInContent } from '../components/fade-in-content';
 import { appear, layoutSpring, vanish } from '../components/motion-presets';
 import { useReduceMotion } from '../hooks/use-reduce-motion';
 import { useReveal } from '../hooks/use-reveal';
+import { triggerHaptic } from '../hooks/use-haptics';
 import { useUndoSlot } from '../hooks/use-undo-slot';
 import { useAnalytics } from '../hooks/use-analytics';
 import { useLocation } from '../hooks/use-location';
@@ -49,6 +51,7 @@ export default function SettingsScreen() {
   const { ui: notificationUi, toggle: toggleNotification } = useNotificationSetting();
 
   const reduce = useReduceMotion();
+  const header = useScrolled();
   const [expanded, setExpanded] = useState(false);
   const { linkLeaving, revealFrom, reveal } = useReveal(() => setExpanded(true));
   const [pickerVisible, setPickerVisible] = useState(false);
@@ -158,7 +161,8 @@ export default function SettingsScreen() {
       <View style={styles.backRow}>
         <BackLink onPress={() => router.back()} />
       </View>
-      <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
+      <HeaderHairline visible={header.scrolled} />
+      <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} {...header.scrollProps}>
         <Text style={styles.title}>Ajustes</Text>
 
         <View style={styles.block}>
@@ -347,6 +351,7 @@ function TrackedRow({ entering, layout, onLeaveStart, onLeft, ...row }: TrackedR
 
   const leave = () => {
     if (leaving) return;
+    triggerHaptic();
     setLeaving(true);
     onLeaveStart();
     opacity.value = withTiming(0, { duration: motion.saida.duration, easing: ease.saida, reduceMotion: ReduceMotion.Never }, (done) => {
@@ -369,7 +374,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   backRow: { paddingHorizontal: spacing.md, paddingTop: spacing.xs },
   body: { flex: 1 },
-  bodyContent: { flexGrow: 1, paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.xl, gap: spacing.xl - 2 },
+  bodyContent: { flexGrow: 1, paddingHorizontal: spacing.screen, paddingTop: spacing.sm, paddingBottom: spacing.xl, gap: spacing.xl - 2 },
   title: { ...typography.headlineSm, color: colors.ink },
   block: { gap: spacing.sm },
   support: { ...typography.support, color: colors.secondary },
@@ -381,7 +386,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderWidth,
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
   },
@@ -400,8 +405,8 @@ const styles = StyleSheet.create({
   footerDot: { fontFamily: fontFamily.semibold, fontSize: 14, color: colors.absence, paddingHorizontal: spacing.xs },
   undoSlot: {
     position: 'absolute',
-    left: spacing.xl,
-    right: spacing.xl,
+    left: spacing.screen,
+    right: spacing.screen,
     bottom: spacing.xl,
   },
   undoBar: {
@@ -410,7 +415,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md - 2,
     backgroundColor: colors.ink,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     paddingLeft: spacing.lg,
     paddingRight: spacing.xs + 2,
   },

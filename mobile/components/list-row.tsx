@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderWidth,
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
   },
   rowCompact: {
     minHeight: 56,

@@ -1,9 +1,8 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, typography, radii, spacing } from '../constants/tokens';
-import { Sheet, SheetDragZone } from './sheet';
+import { colors, spacing } from '../constants/tokens';
+import { Sheet, SheetHeader } from './sheet';
 import { ListRow } from './list-row';
-import { BackLink } from './back-link';
 import { ChainLogo } from './chain-logo';
 import { SkeletonRows } from './skeleton';
 import { FadeInContent } from './fade-in-content';
@@ -26,14 +25,7 @@ export function StorePickerSheet({ visible, stores, isLoading, onClose, onClosed
 
   return (
     <Sheet visible={visible} onClose={onClose} onClosed={onClosed} style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, spacing.xl) }]}>
-      <SheetDragZone>
-        <View style={styles.dragZone}>
-          <View style={styles.header}>
-            <BackLink onPress={onClose} />
-          </View>
-          <Text style={styles.title}>Trocar mercado</Text>
-        </View>
-      </SheetDragZone>
+      <SheetHeader title="Onde você está" onClose={onClose} />
 
       <StoreRows stores={stores} isLoading={isLoading} onPick={onPick} />
     </Sheet>
@@ -45,7 +37,7 @@ export function StorePickerSheet({ visible, stores, isLoading, onClose, onClosed
 // real title, and the skeleton enters only after 300 ms (prancha 5c).
 function StoreRows({ stores, isLoading, onPick }: Pick<StorePickerSheetProps, 'stores' | 'isLoading' | 'onPick'>) {
   const { phase, fadeIn } = useLoadPhase(isLoading);
-  if (isLoading) return phase === 'waiting' ? null : <SkeletonRows thumbnail />;
+  if (isLoading) return phase === 'waiting' ? null : <SkeletonRows />;
   return (
     <FadeInContent animate={fadeIn} style={styles.rows}>
       {stores.map((s) => (
@@ -64,23 +56,7 @@ function StoreRows({ stores, isLoading, onPick }: Pick<StorePickerSheetProps, 's
 
 const styles = StyleSheet.create({
   sheet: {
-    maxHeight: '85%',
-    backgroundColor: colors.background,
-    borderTopLeftRadius: radii.lg,
-    borderTopRightRadius: radii.lg,
-    paddingHorizontal: 20,
-    paddingTop: spacing.sm,
     gap: spacing.md,
-  },
-  dragZone: {
-    gap: spacing.md,
-  },
-  header: {
-    marginLeft: -spacing.sm,
-  },
-  title: {
-    ...typography.phrase,
-    color: colors.ink,
   },
   rows: {
     gap: spacing.sm,

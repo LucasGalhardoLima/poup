@@ -11,12 +11,15 @@ export const motion = {
   saida: { duration: 150, easing: ease.saida }, // tudo que sai
   suave: { duration: 200, easing: ease.entrada }, // tudo que aparece; saída de folha usa ease.saida
   confirma: 300, // leitura do scanner; janela total da abertura
+  pulso: { duration: 600, easing: Easing.inOut(Easing.ease) }, // laço do esqueleto
 };
 
 export const spring = {
   folha: { damping: 35, stiffness: 300, mass: 1, overshootClamping: true }, // entrada e soltar do arrasto
   layout: { damping: 45, stiffness: 500, mass: 1, overshootClamping: true }, // altura que muda
 };
+
+export const skeletonPulseTo = 0.45;
 
 // Esperas (temporizadores, não animação), em ms.
 export const wait = { skeleton: 300, staleRowsInSearch: 300, offline: 8000, undo: 5000 } as const;

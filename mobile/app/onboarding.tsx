@@ -582,7 +582,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderWidth,
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     paddingHorizontal: spacing.lg,
   },
   // Same 44 px target and -12 margin as ListRow's leading ✕, so the icon sits

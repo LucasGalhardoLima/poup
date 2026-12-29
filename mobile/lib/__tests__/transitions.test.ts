@@ -1,5 +1,5 @@
 // Mesmo motivo de __tests__/constants/motion.test.ts: o mock global do reanimated quebra aqui.
-jest.mock('react-native-reanimated', () => ({ Easing: { bezier: () => () => 0 } }));
+jest.mock('react-native-reanimated', () => ({ Easing: { inOut: (x: unknown) => x, ease: null, bezier: () => () => 0 } }));
 
 import { motion } from '../../constants/motion';
 import {
@@ -15,6 +15,7 @@ import {
   scanScreenOptions,
   shouldClearSearchOnBack,
   shouldDismissSheet,
+  sheetSnap,
   splashWaitsForScreen,
   stackScreenOptions,
   stepDirection,
@@ -37,6 +38,25 @@ describe('shouldDismissSheet (6f)', () => {
   });
   it('an unmeasured sheet never closes', () => {
     expect(shouldDismissSheet({ translationY: 500, velocityY: 2000, height: 0 })).toBe(false);
+  });
+});
+
+describe('sheetSnap (8d, duas paradas)', () => {
+  const base = { height: 400, maxExtra: 300, velocityY: 0 };
+  it('goes tall past halfway up, or with an upward fling', () => {
+    expect(sheetSnap({ ...base, position: -151 })).toBe('tall');
+    expect(sheetSnap({ ...base, position: -20, velocityY: -2000 })).toBe('tall');
+  });
+  it('returns to content height for a short pull either way', () => {
+    expect(sheetSnap({ ...base, position: -149 })).toBe('content');
+    expect(sheetSnap({ ...base, position: 50 })).toBe('content');
+  });
+  it('closes past 30% down or with a fast downward fling, even from tall', () => {
+    expect(sheetSnap({ ...base, position: 121 })).toBe('close');
+    expect(sheetSnap({ ...base, position: -300, velocityY: 900 })).toBe('close');
+  });
+  it('has no tall stop when the content already fills the screen', () => {
+    expect(sheetSnap({ ...base, maxExtra: 0, position: -80, velocityY: -2000 })).toBe('content');
   });
 });
 

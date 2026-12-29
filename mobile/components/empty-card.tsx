@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     borderWidth,
     borderStyle: 'dashed',
     borderColor: colors.borderDashed,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     padding: spacing.lg,
   },
   text: {

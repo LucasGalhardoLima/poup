@@ -1,12 +1,11 @@
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, typography, radii, spacing } from '../constants/tokens';
-import { Sheet, SheetDragZone } from './sheet';
+import { spacing } from '../constants/tokens';
+import { Sheet, SheetHeader } from './sheet';
 import { ListRow } from './list-row';
 import { EmptyCard } from './empty-card';
 import { FilledButton } from './filled-button';
 import { TextLink } from './text-link';
-import { BackLink } from './back-link';
 import { SkeletonRows } from './skeleton';
 import { FadeInContent } from './fade-in-content';
 import { useLoadPhase } from '../hooks/use-load-phase';
@@ -34,14 +33,7 @@ export function ProductSheet({ visible, item, onClose, onPick }: ProductSheetPro
 
   return (
     <Sheet visible={visible} onClose={onClose} style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, spacing.xl) }]}>
-      <SheetDragZone>
-        <View style={styles.dragZone}>
-          <View style={styles.header}>
-            <BackLink onPress={onClose} />
-          </View>
-          <Text style={styles.title}>{title}</Text>
-        </View>
-      </SheetDragZone>
+      <SheetHeader title={title} onClose={onClose} />
 
       <ProductSheetBody title={title} products={products} status={status} retry={retry} onClose={onClose} onPick={onPick} />
     </Sheet>
@@ -71,7 +63,7 @@ function ProductSheetBody({
   const { phase, fadeIn, restart } = useLoadPhase(loading);
   const failed = status === 'error' || phase === 'offline';
 
-  if (loading && !failed) return phase === 'skeleton' ? <SkeletonRows thumbnail /> : null;
+  if (loading && !failed) return phase === 'skeleton' ? <SkeletonRows /> : null;
 
   if (failed || products.length === 0) {
     return (
@@ -111,24 +103,7 @@ function ProductSheetBody({
 
 const styles = StyleSheet.create({
   sheet: {
-    maxHeight: '85%',
-    backgroundColor: colors.background,
-    borderTopLeftRadius: radii.lg,
-    borderTopRightRadius: radii.lg,
-    paddingHorizontal: 20,
-    paddingTop: spacing.sm,
     gap: spacing.md,
-  },
-  // O gap entre cabeçalho e título era do próprio painel; a zona de arrasto o leva junto.
-  dragZone: {
-    gap: spacing.md,
-  },
-  header: {
-    marginLeft: -spacing.sm,
-  },
-  title: {
-    ...typography.phrase,
-    color: colors.ink,
   },
   // Lets the ScrollView shrink inside the sheet's maxHeight.
   list: {

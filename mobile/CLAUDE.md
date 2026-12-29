@@ -14,6 +14,8 @@ Princípio que decide qualquer dúvida de UI: **nada de informação não solici
 2. **Design system + telas em alta fidelidade** — artefato Claude Design: https://claude.ai/artifact/2iTFp1CFYKN3kVAtMr6p8C. Tokens, tipografia, componentes, e cada tela em cada estado, com anotações.
 3. **Protótipo navegável** — https://claude.ai/artifact/18XMrjtmCkZ1ruscwXT9YW. Fluxo e transições. Use para entender navegação, não para copiar pixels.
 
+**Revisão 29/12/2026:** o pacote `~/Downloads/poup-design-handoff` substitui as fontes 2 e 3 (artefatos antigos). Leia `regras-de-design.md`, `tokens.ts` e a prancha em `telas/`. O plano e as decisões sobre o que difere estão em `docs/plans/2026-12-29-handoff-design-gap.md`.
+
 Não existe uma quarta fonte. Não invente tela, estado, texto, cor ou componente que não esteja nessas três. Se faltar algo, pare e pergunte.
 
 ## Estrutura

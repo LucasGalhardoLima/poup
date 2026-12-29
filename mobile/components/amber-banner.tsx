@@ -18,7 +18,7 @@ export function AmberBanner({ children }: AmberBannerProps) {
 const styles = StyleSheet.create({
   banner: {
     backgroundColor: colors.amberBackground,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     paddingVertical: 11,
     paddingHorizontal: spacing.lg,
   },

@@ -1,24 +1,30 @@
+import { useEffect } from 'react';
 import { View, Text, StyleSheet, type DimensionValue } from 'react-native';
-import { colors, fontFamily, radii, borderWidth, spacing, targets } from '../constants/tokens';
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { motion, skeletonPulseTo } from '../constants/motion';
+import { useReduceMotion } from '../hooks/use-reduce-motion';
+import { colors, fontFamily, radii, borderWidth, spacing } from '../constants/tokens';
 
-// Skeleton of pranchas 4d/3e/5a/5c (measures from the artifact markup). Static
-// on purpose: no shimmer, no pulse, no counter — it appears in a hard cut, so
-// "Reduzir movimento" needs no variant.
+// Skeleton of pranchas 4d/3e/5a/5c. All bars pulse together (they mount in the
+// same frame); static under "Reduzir movimento".
 export function SkeletonBar({ width, height, radius = height / 2 }: { width: DimensionValue; height: number; radius?: number }) {
-  return <View style={[styles.bar, { width, height, borderRadius: radius }]} />;
+  const reduce = useReduceMotion();
+  const opacity = useSharedValue(1);
+  useEffect(() => {
+    opacity.value = reduce ? 1 : withRepeat(withTiming(skeletonPulseTo, motion.pulso), -1, true);
+    return () => cancelAnimation(opacity);
+  }, [reduce, opacity]);
+  const pulse = useAnimatedStyle(() => ({ opacity: opacity.value }));
+  return <Animated.View style={[styles.bar, { width, height, borderRadius: radius }, pulse]} />;
 }
 
 interface SkeletonRowProps {
-  // The 44 thumbnail block of 4d/3e. regras-de-design and the 5c note ("mesmo
-  // componente do 4d") put it in the sheets too; only Raiz (5a) leaves it out,
-  // since its real row has no thumbnail.
-  thumbnail?: boolean;
   // Raiz (5a): the item's name is local and shows for real; only the
   // "menor no X" line and the price turn into bars.
   title?: string;
 }
 
-export function SkeletonRow({ thumbnail, title }: SkeletonRowProps) {
+export function SkeletonRow({ title }: SkeletonRowProps) {
   if (title != null) {
     return (
       <View style={[styles.row, styles.rowCentered]}>
@@ -34,7 +40,6 @@ export function SkeletonRow({ thumbnail, title }: SkeletonRowProps) {
   }
   return (
     <View style={styles.row}>
-      {thumbnail ? <View style={styles.thumbnail} /> : null}
       <View style={[styles.textColumn, styles.barsColumn]}>
         <SkeletonBar width="75%" height={14} />
         <SkeletonBar width="45%" height={10} />
@@ -46,13 +51,13 @@ export function SkeletonRow({ thumbnail, title }: SkeletonRowProps) {
   );
 }
 
-// The three rows every list loading state shows (4d, 3e, 5c, 5d).
-export function SkeletonRows({ thumbnail }: { thumbnail?: boolean }) {
+// The three rows every list loading state shows (4d, 3e, 5c).
+export function SkeletonRows() {
   return (
-    <View style={styles.rows}>
-      <SkeletonRow thumbnail={thumbnail} />
-      <SkeletonRow thumbnail={thumbnail} />
-      <SkeletonRow thumbnail={thumbnail} />
+    <View style={styles.rows} accessible accessibilityLabel="Carregando">
+      <SkeletonRow />
+      <SkeletonRow />
+      <SkeletonRow />
     </View>
   );
 }
@@ -71,16 +76,10 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderWidth,
     borderColor: colors.border,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
   },
   rowCentered: {
     alignItems: 'center',
-  },
-  thumbnail: {
-    width: targets.touch,
-    height: targets.touch,
-    borderRadius: 10,
-    backgroundColor: colors.skeleton,
   },
   textColumn: {
     flex: 1,

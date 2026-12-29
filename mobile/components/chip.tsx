@@ -1,5 +1,6 @@
 import { Text, StyleSheet } from 'react-native';
 import { PressableFeedback } from './pressable-feedback';
+import { triggerSelection } from '../hooks/use-haptics';
 import { Check } from 'lucide-react-native';
 import { colors, fontFamily, borderWidth, targets, spacing } from '../constants/tokens';
 
@@ -18,7 +19,10 @@ export function Chip({ label, selected, onToggle }: ChipProps) {
   return (
     <PressableFeedback
       feedback="chip"
-      onPress={onToggle}
+      onPress={() => {
+        triggerSelection();
+        onToggle();
+      }}
       style={[styles.chip, selected ? styles.selected : styles.unselected]}
       accessibilityRole="button"
       accessibilityState={{ selected }}

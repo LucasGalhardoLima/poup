@@ -5,6 +5,7 @@ import Animated from 'react-native-reanimated';
 import { useLocalSearchParams, useNavigation, useRouter, useFocusEffect, type NativeStackNavigationProp } from 'expo-router';
 import { colors, fontFamily, typography, spacing, targets, radii } from '../../constants/tokens';
 import { motion } from '../../constants/motion';
+import { HeaderHairline, useScrolled } from '../../components/header-hairline';
 import { BackLink } from '../../components/back-link';
 import { BlockLabel } from '../../components/block-label';
 import { AmberBanner } from '../../components/amber-banner';
@@ -67,6 +68,7 @@ export default function ProductScreen() {
   const [pickerVisible, setPickerVisible] = useState(false);
   const [acompanharVisible, setAcompanharVisible] = useState(false);
   const reduce = useReduceMotion();
+  const header = useScrolled();
 
   // 7c: while the Acompanhar sheet is up (and while it descends) the row keeps
   // showing what it showed when the sheet opened; it swaps only once the sheet
@@ -243,7 +245,7 @@ export default function ProductScreen() {
               </>
             ) : null}
           </View>
-          {phase === 'skeleton' ? <SkeletonRows thumbnail /> : null}
+          {phase === 'skeleton' ? <SkeletonRows /> : null}
         </View>
       </SafeAreaView>
     );
@@ -261,7 +263,8 @@ export default function ProductScreen() {
     <SafeAreaView style={styles.screen}>
       <Header onBack={() => router.back()} />
       <FadeInContent animate={fadeIn} style={styles.content}>
-        <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
+        <HeaderHairline visible={header.scrolled} />
+        <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent} {...header.scrollProps}>
           <View style={styles.titleBlock}>
             {product.imageUrl ? <Image source={{ uri: product.imageUrl }} style={styles.photo} /> : null}
             <Text style={styles.nameLine}>{nameLine}</Text>
@@ -435,7 +438,7 @@ const styles = StyleSheet.create({
   },
   body: {
     flex: 1,
-    paddingHorizontal: spacing.xl,
+    paddingHorizontal: spacing.screen,
   },
   bodyContent: {
     paddingBottom: spacing.xl,
@@ -460,7 +463,7 @@ const styles = StyleSheet.create({
   photo: {
     width: 96,
     height: 96,
-    borderRadius: radii.md,
+    borderRadius: radii.md, borderCurve: 'continuous',
     marginBottom: spacing.xs,
   },
   nameLine: {
